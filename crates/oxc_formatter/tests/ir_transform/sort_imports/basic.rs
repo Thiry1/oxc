@@ -1326,3 +1326,25 @@ acc[path] = `src/${path
 "#,
     );
 }
+
+#[test]
+fn should_not_break_triple_slash_reference() {
+    assert_format(
+        r#"
+/// <reference lib="dom" />
+import React from "react";
+import type { RenderResult } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
+import { vi } from "vitest";
+"#,
+        r#"{ "experimentalSortImports": {} }"#,
+        r#"
+/// <reference lib="dom" />
+import type { RenderResult } from "@testing-library/react";
+
+import { act, render } from "@testing-library/react";
+import React from "react";
+import { vi } from "vitest";
+"#,
+    );
+}
